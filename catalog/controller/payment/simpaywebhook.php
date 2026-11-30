@@ -173,7 +173,8 @@ class SimPayWebhook extends \Opencart\System\Engine\Controller
 
 	private function verifyAmount(IpnPayload $ipn, array $order_info): void
 	{
-		$orderTotal = (float)$order_info['total'];
+		// The transaction is created in the order currency, so compare against the converted total.
+		$orderTotal = round((float)$order_info['total'] * (float)$order_info['currency_value'], 2);
 		$paidAmount = $ipn->getAmount();
 
 		if ($order_info['currency_code'] !== 'PLN') {

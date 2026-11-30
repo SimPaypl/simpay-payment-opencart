@@ -52,7 +52,8 @@ class SimPay extends \Opencart\System\Engine\Controller
             );
 
             $payload = TransactionBuilder::create()
-                ->setAmount((float) $order_info['total'], $order_info['currency_code'])
+                // order total is stored in the store's default currency; convert it with the order's rate
+                ->setAmount(round((float) $order_info['total'] * (float) $order_info['currency_value'], 2), $order_info['currency_code'])
                 ->setDescription('Zamówienie #' . $order_info['order_id'] . ' - ' . $order_info['store_name'])
                 ->setControl((string) $order_info['order_id'])
                 ->setCustomer(
