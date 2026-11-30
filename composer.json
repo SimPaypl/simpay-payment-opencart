@@ -4,7 +4,7 @@
     "type": "opencart-extension",
     "require": {
         "php": ">=8.1",
-        "simpay/ecommerce": "^1.1.1"
+        "simpay/ecommerce": "^1.1.2"
     },
     "config": {
         "platform": {
