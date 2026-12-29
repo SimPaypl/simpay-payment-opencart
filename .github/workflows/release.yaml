@@ -37,5 +37,7 @@ jobs:
           generateReleaseNotes: true
           allowUpdates: true
           replacesArtifacts: true
+          # Publish only after the upload, so the release webhook already carries the package.
+          immutableCreate: true
           artifacts: |
             simpay.ocmod.zip
